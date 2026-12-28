@@ -58,7 +58,7 @@ jobs:
         run: npm run test:win
 
       - name: Upload Windows installer
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Madar-Elec-Windows-Installer
           path: dist/windows/Madar-Elec-Setup-*.exe
@@ -86,7 +86,7 @@ jobs:
         run: npm run build:android
 
       - name: Upload Android APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Madar-Elec-Android-APK
           path: dist/android/Madar-Elec-Android-*.apk
