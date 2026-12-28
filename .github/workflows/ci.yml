@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-tests:
+    name: Web bundle tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate icons and shared web bundle
+        run: |
+          npm run icons
+          npm run build:web
+
+      - name: Run landing + app E2E checks
+        run: npm run test:e2e
+
+  windows-app:
+    name: Windows installer + packaged app tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Windows installer
+        run: npm run build:win
+
+      - name: Run packaged Windows app checks
+        run: npm run test:win
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Madar-Elec-Windows-Installer
+          path: dist/windows/Madar-Elec-Setup-*.exe
+          if-no-files-found: error
+
+  android-app:
+    name: Android APK
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download minimal Android toolchain
+        shell: pwsh
+        run: ./scripts/setup-android-toolchain.ps1
+
+      - name: Build signed Android APK
+        run: npm run build:android
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Madar-Elec-Android-APK
+          path: dist/android/Madar-Elec-Android-*.apk
+          if-no-files-found: error
