@@ -7,6 +7,35 @@ const fs = require('fs');
 const APP_ID = 'ir.kntu.madar.elec';
 const APP_NAME = 'MadarElec';
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 app.setName(APP_NAME);
 app.setAppUserModelId(APP_ID);
 
