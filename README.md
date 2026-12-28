@@ -19,11 +19,11 @@
 
 | پلتفرم | فایل | حجم | توضیح |
 |---|---|---|---|
-| ویندوز (۶۴ بیتی) | [`Madar-Elec-Setup-1.0.0.exe`](https://github.com/Arminran/Madar_elec/releases/download/v1.0.0/Madar-Elec-Setup-1.0.0.exe) | ۱۳۲ مگابایت | نصب‌کنندهٔ NSIS (ویندوز ۱۰ و ۱۱) |
+| ویندوز (۶۴ بیتی) | [`Madar-Elec-Setup-1.0.1.exe`](https://github.com/Arminran/Madar_elec/releases/download/v1.0.1/Madar-Elec-Setup-1.0.1.exe) | ۱۳۲ مگابایت | نصب‌کنندهٔ NSIS (ویندوز ۱۰ و ۱۱) |
 | ویندوز (بدون نصب) | `dist/windows/win-unpacked/MadarElec.exe` | — | نسخهٔ اجرای مستقیم |
-| اندروید | [`Madar-Elec-Android-1.0.0.apk`](https://github.com/Arminran/Madar_elec/releases/download/v1.0.0/Madar-Elec-Android-1.0.0.apk) | ۱۶ مگابایت | اندروید ۷٫۰ به بالا (API 24+) |
+| اندروید | [`Madar-Elec-Android-1.0.1.apk`](https://github.com/Arminran/Madar_elec/releases/download/v1.0.1/Madar-Elec-Android-1.0.1.apk) | ۱۶ مگابایت | اندروید ۷٫۰ به بالا (API 24+) |
 
-> تگ انتشار: [`v1.0.0`](https://github.com/Arminran/Madar_elec/releases/tag/v1.0.0)
+> تگ انتشار: [`v1.0.1`](https://github.com/Arminran/Madar_elec/releases/tag/v1.0.1) — اصلاح عنوان استاد، نام دانشکده و افزودن Contributors
 
 هر دو برنامه کاملاً آفلاین هستند و هیچ مجوز اینترنتی نمی‌خواهند. پیشرفت مطالعه، کارت‌های مرور و تنظیمات روی خود دستگاه ذخیره می‌شود.
 
@@ -37,8 +37,8 @@
 
 - عنوان: **درس مدار های الکتریکی**
 - **تهیه کنندگان : امیر ارشان حقی پور و آرمین رنجبران**
-- **استاد : استاد سیفی پور**
-- **لوگوی رسمی دانشگاه خواجه نصیرالدین طوسی** (نسخهٔ سفید روی زمینهٔ سرمه‌ای) همراه با نام دانشگاه و دانشکدهٔ مهندسی برق
+- **استاد : دکتر سیفی پور**
+- **لوگوی رسمی دانشگاه خواجه نصیرالدین طوسی** (نسخهٔ سفید روی زمینهٔ سرمه‌ای) همراه با نام دانشگاه و دانشکدهٔ مهندسی کامپیوتر
 - دکمه‌های «شروع مطالعه» (ورود به جزوهٔ تعاملی) و «ورود مستقیم به آزمایشگاه»
 - نمایش زندهٔ یک مدار نمونه، آمار محتوا (۴۱ بخش درس، ۲۱۶ صفحهٔ دست‌نوشته، ۱۱ مدار آماده) و سه کارت امکانات
 
@@ -53,10 +53,20 @@
 - بانک تمرین‌های کتاب و راهنمای حل
 - ذخیرهٔ خودکار پیشرفت مطالعه و مرور روی دستگاه
 
+## Contributors
+
+| نام | نقش | ارتباط |
+|---|---|---|
+| **امیر ارشان حقی پور** | تهیه‌کننده | [Arshanhp2005@gmail.com](mailto:Arshanhp2005@gmail.com) · [@Arshanhp](https://github.com/Arshanhp) |
+| **آرمین رنجبران** | تهیه‌کننده | [@Arminran](https://github.com/Arminran) |
+
+فهرست کامل مشارکت‌کنندگان در [`CONTRIBUTORS.md`](CONTRIBUTORS.md) و بخش [Contributors گیت‌هاب](https://github.com/Arminran/Madar_elec/graphs/contributors) در دسترس است.
+
 ## ساختار پروژه
 
 ```
 1a2bb81ae86de275c451.html    فایل اصلی (دست‌نخورده)
+CONTRIBUTORS.md              فهرست مشارکت‌کنندگان و نویسندگان پروژه
 landing/                     سورس صفحهٔ معرفی: landing.html، landing.css، landing.js
 scripts/prepare-web.js       ساخت web/index.html از فایل اصلی + تزریق Landing و پل دانلود
 web/                         خروجی مشترک وب (index.html و assets) برای هر دو پلتفرم — ساخته می‌شود

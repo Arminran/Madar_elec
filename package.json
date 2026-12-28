@@ -1,8 +1,20 @@
 {
   "name": "madar-elec-workspace",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Madar Elec — Electrical Circuits course app for Windows and Android",
+  "contributors": [
+    {
+      "name": "Amir Arshan Haghi Pour",
+      "email": "Arshanhp2005@gmail.com",
+      "url": "https://github.com/Arshanhp"
+    },
+    {
+      "name": "Armin Ranjbaran",
+      "email": "arminranjbaran12@gmail.com",
+      "url": "https://github.com/Arminran"
+    }
+  ],
   "scripts": {
     "build:web": "node scripts/prepare-web.js",
     "icons": "node scripts/generate-icons.js",

@@ -94,7 +94,10 @@ async function desktopSuite(browser) {
     assert.ok(data.text.includes('امیر ارشان حقی پور'), 'first author missing');
     assert.ok(data.text.includes('آرمین رنجبران'), 'second author missing');
     assert.ok(data.text.includes('استاد :'), 'professor label missing');
-    assert.ok(data.text.includes('استاد سیفی پور'), 'professor name missing');
+    assert.ok(data.text.includes('استاد :'), 'professor label missing');
+    assert.ok(data.text.includes('دکتر سیفی پور'), 'professor name missing');
+    assert.ok(data.text.includes('مهندسی کامپیوتر'), 'computer engineering faculty missing');
+    assert.ok(!data.text.includes('مهندسی برق'), 'old electrical engineering faculty still present');
     assert.ok(data.text.includes('دانشگاه خواجه نصیرالدین طوسی'), 'university caption missing');
     assert.ok(data.logoLoaded && data.logoW >= 150, 'KNTU logo not rendered');
     assert.ok(data.logoAlt.includes('دانشگاه خواجه نصیرالدین طوسی'), 'logo alt text');

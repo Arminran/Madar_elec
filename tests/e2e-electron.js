@@ -74,7 +74,9 @@ async function launch(profileDir) {
       assert.strictEqual(data.h1, 'درس مدار های الکتریکی');
       assert.ok(data.text.includes('امیر ارشان حقی پور'));
       assert.ok(data.text.includes('آرمین رنجبران'));
-      assert.ok(data.text.includes('استاد سیفی پور'));
+      assert.ok(data.text.includes('دکتر سیفی پور'));
+      assert.ok(data.text.includes('مهندسی کامپیوتر'));
+      assert.ok(!data.text.includes('مهندسی برق'));
       assert.ok(data.text.includes('دانشگاه خواجه نصیرالدین طوسی'));
       assert.strictEqual(data.logoOk, true);
       assert.strictEqual(data.visible, true);
@@ -90,7 +92,7 @@ async function launch(profileDir) {
         menu: Menu.getApplicationMenu().items.map((i) => i.label)
       }));
       assert.strictEqual(info.name, 'MadarElec');
-      assert.strictEqual(info.version, '1.0.0');
+      assert.strictEqual(info.version, '1.0.1');
       assert.strictEqual(info.packaged, true);
       assert.strictEqual(info.windows, 1);
       assert.deepStrictEqual(info.menu, ['پرونده', 'نمایش', 'راهنما']);
