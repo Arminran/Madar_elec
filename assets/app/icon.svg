@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#154b5c"/>
+      <stop offset="0.52" stop-color="#0d2d3a"/>
+      <stop offset="1" stop-color="#081d27"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.1" r="0.85">
+      <stop offset="0" stop-color="#63eed0" stop-opacity="0.38"/>
+      <stop offset="0.62" stop-color="#63eed0" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#63eed0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="68" height="68" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="3.2" fill="#ffffff" opacity="0.075"/>
+    </pattern>
+    <filter id="waveGlow" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur stdDeviation="11" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="28" y="28" width="968" height="968" rx="236" fill="url(#bg)"/>
+  <rect x="28" y="28" width="968" height="968" rx="236" fill="url(#dots)"/>
+  <rect x="28" y="28" width="968" height="968" rx="236" fill="url(#glow)"/>
+  <rect x="48" y="48" width="928" height="928" rx="220" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="6"/>
+  <path d="M420 376H232" stroke="#63eed0" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <path d="M792 376H900" stroke="#63eed0" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <path d="M292 648H160" stroke="#63eed0" stroke-opacity="0.16" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <path d="M746 648H866" stroke="#63eed0" stroke-opacity="0.16" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <g transform="translate(128 142) scale(19.2)" filter="url(#waveGlow)">
+    <path d="M3 27H11.5L17.5 10L23.5 30L29.5 13H37" fill="none" stroke="#76f2d8" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="4" cy="27" r="3.2" fill="#76f2d8"/>
+  </g>
+</svg>

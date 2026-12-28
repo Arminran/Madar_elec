@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 108 108">
+  <defs>
+    <filter id="waveGlow" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur stdDeviation="1.1" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g transform="translate(22.5 22.3) scale(1.58)" filter="url(#waveGlow)">
+    <path d="M3 27H11.5L17.5 10L23.5 30L29.5 13H37" fill="none" stroke="#76f2d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="4" cy="27" r="3.2" fill="#76f2d8"/>
+  </g>
+</svg>
