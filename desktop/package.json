@@ -1,0 +1,55 @@
+{
+  "name": "madar-elec",
+  "productName": "MadarElec",
+  "version": "1.0.0",
+  "description": "مدار | درس مدار های الکتریکی",
+  "author": "امیر ارشان حقی پور و آرمین رنجبران",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main.js",
+  "build": {
+    "appId": "ir.kntu.madar.elec",
+    "productName": "MadarElec",
+    "copyright": "دانشگاه خواجه نصیرالدین طوسی",
+    "directories": {
+      "output": "../dist/windows",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "web/**/*",
+      "package.json"
+    ],
+    "electronVersion": "45.8.2",
+    "npmRebuild": false,
+    "asar": true,
+    "compression": "maximum",
+    "win": {
+      "icon": "build/icon.ico",
+      "executableName": "MadarElec",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Madar-Elec-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "مدار - مدارهای الکتریکی",
+      "uninstallDisplayName": "مدار | مدارهای الکتریکی",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "artifactName": "Madar-Elec-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
