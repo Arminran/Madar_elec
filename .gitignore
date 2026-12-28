@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Local toolchains, caches and logs
+.toolchain/
+.cache/
+*.log
+
+# Generated web bundle (npm run build:web)
+/web/
+/desktop/web/
+/android/app/src/main/assets/www/
+
+# Build outputs — published as GitHub Releases instead of git history
+/dist/
+
+# OpenCode / local agent configuration
+.opencode/
+
+# One-off local logo lookup helpers (kept on disk, not part of the project)
+/scripts/fetch-logo.js
+/scripts/fetch-logo2.js
+/scripts/find-logo.js
+/scripts/find-logo2.js
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

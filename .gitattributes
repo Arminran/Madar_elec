@@ -1,0 +1,15 @@
+* text=auto
+
+# Keep the original single-file app byte-for-byte untouched.
+1a2bb81ae86de275c451.html -text
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff2 binary
+*.keystore binary
