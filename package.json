@@ -18,6 +18,7 @@
   "scripts": {
     "build:web": "node scripts/prepare-web.js",
     "icons": "node scripts/generate-icons.js",
+    "banner": "node scripts/render-banner.js",
     "build:win": "node scripts/build-win.js",
     "build:android": "node scripts/build-android.js",
     "build:all": "node scripts/build-win.js && node scripts/build-android.js",

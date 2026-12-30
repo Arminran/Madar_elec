@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200, initial-scale=1">
+<title>مدار | تصویر پست لینکدین</title>
+<style>
+  @font-face {
+    font-family: Lalezar;
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url(fonts/Lalezar-Arabic.woff2) format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
+  }
+  @font-face {
+    font-family: Lalezar;
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url(fonts/Lalezar-Latin.woff2) format("woff2");
+    unicode-range: U+0000-024F, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Readex Pro";
+    font-style: normal;
+    font-weight: 200 700;
+    font-display: block;
+    src: url(fonts/ReadexPro-Arabic-Variable.woff2) format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
+  }
+  @font-face {
+    font-family: "Readex Pro";
+    font-style: normal;
+    font-weight: 200 700;
+    font-display: block;
+    src: url(fonts/ReadexPro-Latin-Variable.woff2) format("woff2");
+    unicode-range: U+0000-024F, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #04131b; }
+
+  .post {
+    position: relative;
+    width: 1200px;
+    height: 627px;
+    overflow: hidden;
+    isolation: isolate;
+    direction: rtl;
+    color: #f2fffc;
+    font-family: "Readex Pro", Tahoma, sans-serif;
+    background:
+      radial-gradient(560px 420px at 23% 22%, rgba(99, 238, 208, .20), transparent 70%),
+      radial-gradient(560px 420px at 97% 108%, rgba(18, 121, 140, .46), transparent 72%),
+      radial-gradient(360px 300px at 58% 112%, rgba(14, 143, 123, .22), transparent 72%),
+      linear-gradient(118deg, #05161e 0%, #092430 44%, #0d3542 100%);
+  }
+
+  /* background */
+  .bg-grid {
+    position: absolute; inset: 0; z-index: -4;
+    background-image:
+      linear-gradient(rgba(164, 238, 226, .055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(164, 238, 226, .055) 1px, transparent 1px);
+    background-size: 46px 46px;
+    -webkit-mask-image: linear-gradient(115deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.58) 44%, transparent 76%);
+    mask-image: linear-gradient(115deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.58) 44%, transparent 76%);
+  }
+  .bg-dots {
+    position: absolute; left: 0; top: 0; width: 640px; height: 100%; z-index: -3;
+    background-image: radial-gradient(rgba(155, 240, 224, .22) 1px, transparent 1.4px);
+    background-size: 18px 18px;
+    -webkit-mask-image: radial-gradient(430px 360px at 42% 48%, #000 8%, transparent 78%);
+    mask-image: radial-gradient(430px 360px at 42% 48%, #000 8%, transparent 78%);
+    opacity: .68;
+  }
+  .orb-a {
+    position: absolute; z-index: -3; width: 520px; height: 520px; left: -30px; top: -60px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, rgba(99, 238, 208, .24) 0%, rgba(99, 238, 208, .08) 38%, transparent 68%);
+  }
+  .orb-b {
+    position: absolute; z-index: -3; width: 420px; height: 420px; left: 350px; top: 240px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 184, 107, .12) 0%, transparent 67%);
+  }
+  .rings {
+    position: absolute; z-index: -2; width: 560px; height: 560px; left: 36px; top: 90px; border-radius: 50%;
+    border: 1px solid rgba(116, 236, 214, .12);
+    box-shadow:
+      0 0 0 46px rgba(116, 236, 214, .035),
+      0 0 0 47px rgba(116, 236, 214, .085),
+      0 0 0 134px rgba(116, 236, 214, .025),
+      0 0 0 135px rgba(116, 236, 214, .055);
+  }
+  .beam {
+    position: absolute; z-index: -2; pointer-events: none; width: 760px; height: 140px; left: -200px; top: 390px;
+    background: linear-gradient(90deg, transparent, rgba(99, 238, 208, .12) 45%, transparent);
+    transform: rotate(-22deg); filter: blur(26px);
+  }
+  .star {
+    position: absolute; z-index: -1; width: 5px; height: 5px; border-radius: 50%;
+    background: #d9fff7; box-shadow: 0 0 12px 3px rgba(99, 238, 208, .8); opacity: .8;
+  }
+  .star.s1 { left: 232px; top: 106px; }
+  .star.s2 { left: 574px; top: 48px; width: 3px; height: 3px; opacity: .65; }
+  .star.s3 { left: 560px; top: 468px; width: 4px; height: 4px; opacity: .55; }
+  .star.s4 { left: 296px; top: 118px; width: 3px; height: 3px; opacity: .6; }
+  .star.amber { left: 588px; top: 350px; width: 4px; height: 4px; background: #ffd18c; box-shadow: 0 0 12px 3px rgba(255, 177, 86, .65); opacity: .85; }
+  .big-trace {
+    position: absolute; left: -14px; bottom: 4px; width: 610px; height: 190px; z-index: -1; opacity: .14; pointer-events: none;
+  }
+  .big-trace path { fill: none; stroke: #6ff5d8; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* top brand + university logo */
+  .uni { position: absolute; left: 44px; top: 22px; z-index: 6; }
+  .uni img { display: block; width: 188px; height: auto; filter: drop-shadow(0 3px 10px rgba(0, 0, 0, .35)); }
+  .top-brand { position: absolute; right: 44px; top: 26px; z-index: 7; display: flex; align-items: center; gap: 10px; height: 44px; }
+  .brand-mark {
+    width: 43px; height: 43px; flex: none; border-radius: 14px; display: grid; place-items: center;
+    background: linear-gradient(150deg, #174c5d 0%, #0a2532 100%);
+    border: 1px solid rgba(255, 255, 255, .13);
+    box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .12);
+  }
+  .brand-mark svg { width: 30px; height: 30px; display: block; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1; }
+  .brand-text b { font-family: Lalezar, "Readex Pro", Tahoma, sans-serif; font-size: 30px; font-weight: 400; color: #fff; line-height: 1.1; }
+  .brand-text span { margin-top: 3px; color: #8bd7ca; font: 600 9.5px/1.3 "Segoe UI", Tahoma, sans-serif; letter-spacing: .17em; direction: ltr; }
+  .top-pill {
+    margin-right: 5px; display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 13px 5px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, .065); border: 1px solid rgba(147, 233, 219, .25);
+    color: #d8f6f0; font-size: 14px; font-weight: 600; line-height: 1.7; white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+  }
+  .top-pill svg { width: 17px; height: 17px; flex: none; color: #7df2d8; }
+  .top-pill i { width: 6px; height: 6px; border-radius: 50%; background: #7df2d8; box-shadow: 0 0 9px rgba(125, 242, 216, .9); flex: none; }
+
+  /* left visual */
+  .visual { position: absolute; left: 34px; top: 102px; width: 552px; height: 414px; z-index: 3; }
+  .visual::before {
+    content: ""; position: absolute; left: 8px; top: 38px; width: 360px; height: 286px; border-radius: 32px;
+    background: linear-gradient(145deg, rgba(99, 238, 208, .28), rgba(11, 124, 109, .05));
+    transform: rotate(4.2deg); filter: blur(1px); opacity: .55;
+  }
+  .circuit-card {
+    position: absolute; left: 0; top: 36px; width: 362px;
+    padding: 14px 15px 11px; border-radius: 26px;
+    background:
+      radial-gradient(300px 180px at 82% -6%, rgba(99, 238, 208, .22), transparent 65%),
+      linear-gradient(155deg, rgba(20, 67, 82, .96) 0%, rgba(8, 31, 42, .97) 58%, rgba(5, 21, 29, .98) 100%);
+    border: 1.5px solid rgba(117, 242, 216, .30);
+    box-shadow:
+      0 32px 56px -24px rgba(0, 0, 0, .86),
+      0 0 50px -16px rgba(99, 238, 208, .36),
+      inset 0 1px 0 rgba(255, 255, 255, .14),
+      inset 0 -20px 40px rgba(0, 0, 0, .25);
+    transform: rotate(-3.5deg);
+    direction: ltr;
+    z-index: 2;
+  }
+  .circuit-card::after {
+    content: ""; position: absolute; inset: 0; border-radius: 25px; pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1.2px);
+    background-size: 18px 18px;
+    -webkit-mask-image: linear-gradient(145deg, #000, transparent 58%);
+    mask-image: linear-gradient(145deg, #000, transparent 58%);
+  }
+  .cc-head { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; direction: rtl; }
+  .cc-title { display: inline-flex; align-items: center; gap: 7px; color: #d2f4ee; font-size: 12px; font-weight: 600; line-height: 1.6; white-space: nowrap; }
+  .cc-dot { width: 6px; height: 6px; border-radius: 50%; background: #63eed0; flex: none; box-shadow: 0 0 0 3px rgba(99, 238, 208, .18), 0 0 10px rgba(99, 238, 208, .9); }
+  .cc-badges { display: inline-flex; gap: 5px; direction: ltr; }
+  .cc-badges span { padding: 1px 8px; border-radius: 7px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .11); color: #9fe6d8; font: 700 10px/1.7 Consolas, monospace; letter-spacing: .05em; }
+  .cc-svg { position: relative; z-index: 1; display: block; width: 100%; height: 199px; margin: 3px 0 2px; overflow: hidden; }
+  .cc-svg .wire { fill: none; stroke: rgba(160, 231, 220, .82); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cc-svg .wire-soft { fill: none; stroke: rgba(160, 231, 220, .20); stroke-width: 1.2; stroke-dasharray: 3 7; }
+  .cc-svg .bright { fill: none; stroke: #7df4db; stroke-width: 2.8; stroke-linecap: round; }
+  .cc-svg .flow { fill: none; stroke: #7df4db; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 14 140; filter: drop-shadow(0 0 5px rgba(99, 238, 208, .85)); animation: dash 3.2s linear infinite; }
+  .cc-svg .node { fill: #0b2834; stroke: #8ff5df; stroke-width: 2.4; }
+  .cc-svg .glow-dot { fill: #a8ffec; filter: url(#postGlow); }
+  .cc-svg .lbl { fill: #9bd8cf; font: 700 14px Consolas, monospace; letter-spacing: .02em; text-anchor: middle; }
+  .cc-svg .lbl-soft { fill: rgba(172, 226, 218, .62); font: 600 12px Consolas, monospace; text-anchor: middle; }
+  .cc-svg .eq { fill: #ffd698; font: 700 12.5px Consolas, monospace; letter-spacing: .03em; }
+  @keyframes dash { to { stroke-dashoffset: -320; } }
+  .cc-foot {
+    position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; direction: rtl;
+    padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, .10); color: #b9dbd5; font-size: 11.5px; font-weight: 550; line-height: 1.7;
+  }
+  .cc-foot span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .cc-foot i { width: 4px; height: 4px; border-radius: 50%; background: #75efd7; box-shadow: 0 0 8px rgba(117, 239, 215, .9); flex: none; }
+
+  .phone {
+    position: absolute; left: 350px; top: 8px; width: 156px; height: 341px; z-index: 5;
+    padding: 5px; border-radius: 27px;
+    background: linear-gradient(160deg, #1b2f38, #050f15);
+    border: 1.5px solid rgba(207, 251, 242, .36);
+    box-shadow: 0 30px 50px -18px rgba(0, 0, 0, .92), 0 0 46px -14px rgba(99, 238, 208, .52), inset 0 0 0 1px rgba(0, 0, 0, .7);
+    transform: rotate(2.3deg);
+  }
+  .phone-screen { position: relative; width: 100%; height: 100%; border-radius: 22px; overflow: hidden; background: #f2f7f5; }
+  .phone-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+  .phone-notch { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 42px; height: 10px; border-radius: 999px; background: #041016; z-index: 3; box-shadow: 0 0 0 2px rgba(255, 255, 255, .06); }
+  .phone::after { content: ""; position: absolute; inset: 0; border-radius: 26px; pointer-events: none; background: linear-gradient(118deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .04) 19%, transparent 36%); }
+
+  .float-tag {
+    position: absolute; z-index: 6; white-space: nowrap; direction: ltr;
+    padding: 5px 12px; border-radius: 11px; background: rgba(6, 27, 37, .88); border: 1px solid rgba(116, 242, 217, .38);
+    color: #b9f9ec; font: 700 13px/1.7 Consolas, monospace; letter-spacing: .02em;
+    box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .8), 0 0 24px -10px rgba(99, 238, 208, .55);
+    backdrop-filter: blur(8px);
+  }
+  .float-tag b { color: #ffd596; font-weight: 700; }
+  .tag-a { left: 12px; top: 0; transform: rotate(-4deg); }
+  .tag-b { left: 4px; top: 337px; transform: rotate(2.4deg); }
+
+  /* right content */
+  .content { position: absolute; right: 44px; top: 102px; width: 556px; z-index: 7; text-align: right; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; height: 30px;
+    padding: 3px 13px; border-radius: 999px;
+    background: rgba(99, 238, 208, .09); border: 1px solid rgba(117, 242, 216, .28);
+    color: #b8f1e6; font-size: 14.5px; font-weight: 600; line-height: 1.6; white-space: nowrap;
+  }
+  .eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: #7df2d8; box-shadow: 0 0 9px rgba(125, 242, 216, .9); flex: none; }
+
+  .title { margin: 4px 0 0; padding: 0; font-family: Lalezar, "Readex Pro", Tahoma, sans-serif; font-weight: 400; }
+  .title .line1 { display: block; font-size: 98px; line-height: .84; letter-spacing: 0; color: #f6fffc; white-space: nowrap; text-shadow: 0 6px 32px rgba(0, 0, 0, .4); }
+  .title .line2 {
+    display: block; margin-top: -3px; padding-bottom: .08em;
+    font-size: 120px; line-height: .84; letter-spacing: 0; white-space: nowrap;
+    background: linear-gradient(180deg, #d3fff6 0%, #7cf3db 40%, #2fc9ad 96%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    filter: drop-shadow(0 0 24px rgba(99, 238, 208, .22));
+  }
+
+  .subline { display: flex; align-items: center; gap: 9px; margin-top: 5px; color: #bcded8; font-size: 20px; font-weight: 550; line-height: 1.85; white-space: nowrap; }
+  .subline i { width: 5px; height: 5px; border-radius: 50%; background: #66e8cf; flex: none; }
+  .subline .strong { color: #effdfa; font-weight: 700; }
+  .subline .sep { color: rgba(143, 214, 204, .48); margin-inline: -2px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 13px; }
+  .stat {
+    display: flex; align-items: center; justify-content: center; gap: 7px; height: 57px; padding: 0 6px;
+    border-radius: 14px; background: rgba(255, 255, 255, .055); border: 1px solid rgba(255, 255, 255, .09);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+  .stat strong { color: #8ff4dd; font-size: 23px; font-weight: 700; line-height: 1.4; }
+  .stat span { color: #c3e2dc; font-size: 12px; font-weight: 550; line-height: 1.6; white-space: nowrap; }
+
+  .actions { display: flex; align-items: center; gap: 9px; margin-top: 13px; }
+  .cta-main {
+    display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 17px; border-radius: 13px;
+    background: linear-gradient(145deg, #a5fbe9 0%, #5fe9cd 48%, #2fc8ab 100%);
+    color: #052c2f; font-size: 16px; font-weight: 700; line-height: 1.5; white-space: nowrap;
+    box-shadow: 0 14px 28px -14px rgba(63, 225, 197, .65), inset 0 1px 0 rgba(255, 255, 255, .55);
+  }
+  .cta-main svg { width: 18px; height: 18px; flex: none; }
+  .cta-repo {
+    display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 13px;
+    background: rgba(5, 25, 34, .62); border: 1px solid rgba(147, 233, 219, .26);
+    color: #e0fbf5; font: 700 14px/1.5 Consolas, "Segoe UI", monospace; letter-spacing: .01em; direction: ltr; white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+  .cta-repo svg { width: 18px; height: 18px; flex: none; color: #9ef3e2; }
+
+  /* bottom credits bar */
+  .bottom {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 96px; padding: 0 44px; z-index: 8;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    background: linear-gradient(180deg, rgba(4, 18, 25, .12), rgba(4, 18, 25, .72));
+    border-top: 1px solid rgba(141, 219, 208, .19);
+  }
+  .bottom::before {
+    content: ""; position: absolute; top: -1px; right: 44px; width: 92px; height: 2px; border-radius: 999px;
+    background: linear-gradient(90deg, #72f2d8, transparent);
+  }
+  .credits { display: flex; align-items: center; gap: 0; min-width: 0; }
+  .credit + .credit { margin-right: 20px; padding-right: 20px; border-right: 1px solid rgba(141, 219, 208, .22); }
+  .credit .label { display: block; color: #7ed9ca; font-size: 13px; font-weight: 600; line-height: 1.6; white-space: nowrap; }
+  .credit .value { display: block; margin-top: 1px; color: #fff; font-size: 18.5px; font-weight: 700; line-height: 1.65; white-space: nowrap; letter-spacing: -.005em; }
+  .credit .value em { font-style: normal; color: #6fead2; font-weight: 600; margin-inline: 2px; }
+  .faculty { text-align: left; direction: rtl; flex: none; }
+  .faculty b { display: block; color: #d9f6f0; font-size: 13.5px; font-weight: 650; line-height: 1.75; white-space: nowrap; }
+  .faculty span { display: block; color: #8fc8c0; font-size: 11.5px; font-weight: 500; line-height: 1.7; white-space: nowrap; }
+
+  .frame-light { position: absolute; inset: 0; z-index: 10; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .055), inset 0 -70px 100px -70px rgba(0, 0, 0, .55); }
+</style>
+</head>
+<body>
+<div class="post" id="post">
+  <div class="bg-grid"></div>
+  <div class="bg-dots"></div>
+  <div class="orb-a"></div>
+  <div class="orb-b"></div>
+  <div class="rings"></div>
+  <div class="beam"></div>
+  <span class="star s1"></span>
+  <span class="star s2"></span>
+  <span class="star s3"></span>
+  <span class="star s4"></span>
+  <span class="star amber"></span>
+  <svg class="big-trace" viewBox="0 0 700 180" aria-hidden="true">
+    <path d="M-10 118H120L168 64L212 150L258 38L312 138L356 78L392 108H470L514 52L556 128L598 76H712"/>
+  </svg>
+
+  <div class="uni">
+    <img src="../../assets/brand/kntu-official-logo.png" alt="لوگوی دانشگاه خواجه نصیرالدین طوسی">
+  </div>
+
+  <div class="top-brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M3 27H11.5L17.5 10L23.5 30L29.5 13H37" stroke="#6ff5d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="27" r="3.3" fill="#6ff5d8"/></svg>
+    </span>
+    <span class="brand-text">
+      <b>مدار</b>
+      <span>MADAR ELEC · KNTU</span>
+    </span>
+    <span class="top-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.2 2.8 7.9 7 9.5 4.2-1.6 7-5.3 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+      کاملاً آفلاین
+      <i></i>
+    </span>
+  </div>
+
+  <div class="visual" aria-hidden="true">
+    <div class="circuit-card">
+      <div class="cc-head">
+        <span class="cc-title"><i class="cc-dot"></i> آزمایشگاه مدار · شبیه‌سازی زنده</span>
+        <span class="cc-badges"><span>KCL</span><span>KVL</span></span>
+      </div>
+
+      <svg class="cc-svg" viewBox="0 0 500 230" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <filter id="postGlow" x="-300%" y="-300%" width="700%" height="700%">
+            <feGaussianBlur stdDeviation="3.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <path class="wire-soft" d="M22 18H478M22 210H478M22 18V210M478 18V210M250 18V210"/>
+        <path class="wire" d="M44 48H102M170 48H250M44 48V100M44 144V196H282M334 196H456M456 48V90M456 162V196M250 48V102M250 130V196"/>
+        <path class="wire" d="M250 48H288M368 48H456"/>
+
+        <path class="wire" d="M102 48l8-13 9 26 9-26 9 26 9-26 9 26 9-26 9 26 8-13"/>
+        <path class="wire" d="M288 48q10-22 20 0q10-22 20 0q10-22 20 0q10-22 20 0"/>
+        <circle cx="44" cy="122" r="22" fill="#0b2834" stroke="#a4eadf" stroke-width="2.2"/>
+        <path class="bright" d="M35 122h18M44 113v18"/>
+        <path class="bright" d="M231 102h38M231 130h38" stroke="#c0f7ec" stroke-width="2.8"/>
+        <path class="wire" d="M456 90l-13 8 26 9-26 9 26 9-26 9 26 9-26 9 26 9-13 8"/>
+        <circle cx="282" cy="196" r="3.2" fill="#0b2834" stroke="#a4eadf" stroke-width="2"/>
+        <circle cx="334" cy="196" r="3.2" fill="#0b2834" stroke="#a4eadf" stroke-width="2"/>
+        <path class="bright" d="M284 194l43-17"/>
+
+        <path class="flow" d="M102 48H250V196H44V48H102"/>
+        <path class="flow" d="M250 48H288M368 48H456V196H334" style="animation-delay:-1.5s"/>
+
+        <circle class="node" cx="250" cy="48" r="5"/>
+        <circle class="node" cx="250" cy="196" r="5"/>
+        <circle class="glow-dot" cx="186" cy="48" r="4"/>
+        <circle class="glow-dot" cx="250" cy="160" r="3.6"/>
+        <circle class="glow-dot" cx="456" cy="126" r="3.6"/>
+        <circle class="glow-dot" cx="120" cy="196" r="3.4"/>
+        <circle class="glow-dot" cx="412" cy="48" r="3.4"/>
+
+        <text class="lbl" x="136" y="24">R1</text>
+        <text class="lbl" x="328" y="24">L1</text>
+        <text class="lbl" x="18" y="126" text-anchor="end">Vs</text>
+        <text class="lbl" x="280" y="122" text-anchor="start">C1</text>
+        <text class="lbl" x="480" y="128" text-anchor="middle">R2</text>
+        <text class="lbl" x="308" y="220">S1</text>
+        <text class="lbl-soft" x="268" y="38" text-anchor="start">node A</text>
+        <text class="lbl-soft" x="268" y="214" text-anchor="start">node B</text>
+        <text class="eq" x="464" y="70" text-anchor="end">Z = R + jX</text>
+        <text class="lbl-soft" x="52" y="218" text-anchor="start">ΣI = 0</text>
+      </svg>
+
+      <div class="cc-foot">
+        <span><i></i> تحلیل گره‌ای و مش</span>
+        <span><i></i> حل گام‌به‌گام معادلات</span>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="phone-notch"></div>
+        <img src="../screenshots/landing-mobile.png" alt="">
+      </div>
+    </div>
+
+    <div class="float-tag tag-a"><b>KCL</b> · ΣI = 0</div>
+    <div class="float-tag tag-b"><b>V</b> = R · I</div>
+  </div>
+
+  <div class="content">
+    <div class="eyebrow"><i></i> پروژهٔ درسی · جزوه + آزمایشگاه + تمرین</div>
+    <h1 class="title">
+      <span class="line1">درس مدار های</span>
+      <span class="line2">الکتریکی</span>
+    </h1>
+    <div class="subline">
+      <span class="strong">جزوهٔ تعاملی</span>
+      <i></i>
+      <span>آزمایشگاه مدار</span>
+      <span class="sep">·</span>
+      <span>حل گام‌به‌گام</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>۴۱</strong><span>بخش درس</span></div>
+      <div class="stat"><strong>۲۱۶</strong><span>صفحهٔ دست‌نوشته</span></div>
+      <div class="stat"><strong>۱۱</strong><span>مدار آماده</span></div>
+    </div>
+    <div class="actions">
+      <span class="cta-main">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="10" rx="1.8"/><path d="M6.5 18h5M9 14v4"/><rect x="16.2" y="8.5" width="5.3" height="11" rx="1.4"/><path d="M18.4 17.2h1"/></svg>
+        ویندوز + اندروید
+      </span>
+      <span class="cta-repo">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        Arminran/Madar_elec
+      </span>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="credits">
+      <div class="credit">
+        <span class="label">تهیه کنندگان :</span>
+        <span class="value">امیر ارشان حقی پور <em>و</em> آرمین رنجبران</span>
+      </div>
+      <div class="credit">
+        <span class="label">استاد :</span>
+        <span class="value">دکتر سیفی پور</span>
+      </div>
+    </div>
+    <div class="faculty">
+      <b>دانشگاه خواجه نصیرالدین طوسی</b>
+      <span>دانشکدهٔ مهندسی کامپیوتر · درس مدارهای الکتریکی</span>
+    </div>
+  </div>
+
+  <div class="frame-light"></div>
+</div>
+</body>
+</html>

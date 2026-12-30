@@ -13,6 +13,22 @@
   <img src="docs/screenshots/landing-mobile.png" width="190" alt="صفحهٔ معرفی مدار در موبایل">
 </p>
 
+## بنر معرفی (لینکدین و گیت‌هاب)
+
+<p align="center">
+  <img src="docs/banner/linkedin-banner-1584x396.png" width="860" alt="بنر درس مدار های الکتریکی — کاور پروفایل لینکدین">
+  <br><br>
+  <img src="docs/banner/github-social-1280x640.png" width="620" alt="بنر پیش‌نمایش اجتماعی گیت‌هاب — درس مدار های الکتریکی">
+</p>
+
+| بنر | ابعاد | کاربرد |
+|---|---|---|
+| [`linkedin-banner-1584x396.png`](docs/banner/linkedin-banner-1584x396.png) | ۱۵۸۴×۳۹۶ (و ۲x) | کاور پروفایل لینکدین و بنر بالای همین README |
+| [`linkedin-post-1200x627.png`](docs/banner/linkedin-post-1200x627.png) | ۱۲۰۰×۶۲۷ (و ۲x) | تصویر پست فید لینکدین |
+| [`github-social-1280x640.png`](docs/banner/github-social-1280x640.png) | ۱۲۸۰×۶۴۰ (و ۲x) | پیش‌نمایش اجتماعی مخزن گیت‌هاب (Settings → Social preview) |
+
+هر سه بنر با فونت **لاله‌زار (Lalezar)** برای تیترها و **ریدکس پرو (Readex Pro)** برای متن‌ها (هر دو با مجوز SIL OFL 1.1) طراحی شده‌اند. سورس HTML، فونت‌ها، راهنمای آپلود در لینکدین و گیت‌هاب و متن آمادهٔ پست در [`docs/banner/`](docs/banner/README.md) قرار دارد. برای رندر مجدد: `npm run banner`.
+
 ## خروجی‌های آماده
 
 آخرین نسخه از بخش [Releases](https://github.com/Arminran/Madar_elec/releases/latest) قابل دانلود است. همان فایل‌ها پس از ساخت محلی در مسیرهای زیر قرار می‌گیرند:
@@ -81,6 +97,7 @@ android/                     پوستهٔ بومی اندروید (Java + WebVie
 assets/brand/                لوگوی رسمی دانشگاه خواجه نصیرالدین طوسی
 assets/app/                  سورس آیکون برنامه
 docs/screenshots/            تصاویر پیش‌نمایش برای README
+docs/banner/                 بنرهای لینکدین و گیت‌هاب (استاندارد و ۲x)، سورس HTML، فونت‌ها، متن پست و راهنمای آپلود
 tests/e2e.js                 تست‌های وب (Landing، جزوه، آزمایشگاه، خروجی‌ها، شبیه‌سازی پل اندروید)
 tests/e2e-electron.js        تست‌های اپ بسته‌بندی‌شدهٔ ویندوز
 .github/workflows/ci.yml     CI: تست وب، ساخت و تست نصب‌کنندهٔ ویندوز، ساخت APK اندروید
@@ -106,6 +123,9 @@ npm install
 # ساخت آیکون‌ها و خروجی مشترک وب
 npm run icons
 npm run build:web
+
+# رندر مجدد بنرهای لینکدین و گیت‌هاب (اختیاری)
+npm run banner
 
 # ساخت نصب‌کنندهٔ ویندوز
 npm run build:win
