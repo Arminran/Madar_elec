@@ -17,12 +17,6 @@ node_modules/
 # OpenCode / local agent configuration
 .opencode/
 
-# One-off local logo lookup helpers (kept on disk, not part of the project)
-/scripts/fetch-logo.js
-/scripts/fetch-logo2.js
-/scripts/find-logo.js
-/scripts/find-logo2.js
-
 # OS / editor noise
 .DS_Store
 Thumbs.db
